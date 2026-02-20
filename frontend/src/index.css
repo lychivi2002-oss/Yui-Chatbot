@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+/* Header ở trên cùng, z-index cao nhất — không bị ô nhân vật đè */
+.header-layer {
+  position: relative;
+  z-index: 100;
+}
+
+/* Banner xanh #2D4B73: chiều cao cố định vừa đủ, chữ gọn trong banner */
+.banner-bar {
+  min-height: 80px;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+/* Main title: Montserrat Bold, trắng trên nền xanh */
+.banner-title {
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Khoảng trống giữa banner và ô nhân vật — đẩy cards xuống nửa dưới */
+.cards-spacer {
+  flex: 1 1 0%;
+  min-height: 35vh;
+}
+
+/* Khu thẻ nhân vật + Splash circle (#D98711) cùng nằm ở nửa dưới */
+.character-cards-area {
+  margin-top: 0;
+}
+

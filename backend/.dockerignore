@@ -1,0 +1,12 @@
+
+# Không cho phép bốc rác từ Windows vào Linux Docker
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.git/
+.idea/
+.vscode/

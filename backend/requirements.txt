@@ -1,0 +1,23 @@
+# --- Web Server Core (Mới thêm) ---
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+requests
+aiofiles
+
+# --- AI & LLM ---
+google-generativeai
+langchain
+langchain-core
+langchain-community
+langchain-google-genai
+langchain-text-splitters
+ollama
+langchain-ollama
+
+# --- Database & Xử lý dữ liệu ---
+numpy<2.0.0
+chromadb
+langchain-chroma
+psutil>=5.9.0

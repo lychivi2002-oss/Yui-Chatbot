@@ -1,0 +1,31 @@
+# --- Frontend ---
+node_modules/
+dist/
+build/
+
+# --- Backend & AI ---
+__pycache__/
+*.pyc
+venv/
+.venv/
+.venv_copy/
+models/
+*.gguf
+*.pt
+*.onnx
+
+# --- Dữ liệu hệ thống & API ---
+data/
+datasets/
+.env
+.env.*
+
+# --- File cá nhân của Yui & Rác hệ thống ---
+.chainlit/
+.files/
+yui_images/
+diary.txt
+memory.txt
+chat_history.db
+*.log
+.vscode/

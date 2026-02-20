@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  # 1. SERVICE BACKEND
+  backend:
+    build:
+      context: ./backend           # <--- [SỬA] Trỏ vào thư mục backend
+      dockerfile: Dockerfile.backend
+    container_name: yui_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # [SỬA] Thêm tiền tố ./backend/ cho tất cả các file dữ liệu
+      - ./backend/chat_history.db:/app/chat_history.db
+      - ./backend/yui_images:/app/yui_images
+      
+      # Nếu huynh đài có dùng folder data cho ChromaDB thì sửa luôn:
+      - ./backend/data:/app/data
+      
+      # Riêng file .env nếu huynh đài để ở ngoài cùng (cạnh docker-compose) thì giữ nguyên:
+      - ./.env:/app/.env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    restart: always
+
+  # 2. SERVICE FRONTEND (Giữ nguyên)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.frontend
+    container_name: yui_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always

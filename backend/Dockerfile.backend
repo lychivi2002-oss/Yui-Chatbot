@@ -1,0 +1,51 @@
+# --- GIAI ĐOẠN 1: BUILDER (Thợ xây) ---
+# Dùng Python 3.10 Slim để có môi trường cơ bản
+FROM python:3.10-slim AS builder
+
+# Thiết lập thư mục làm việc
+WORKDIR /app
+
+# Cài đặt các công cụ biên dịch hệ thống (Cần thiết cho một số thư viện AI)
+# Sau khi cài xong thì xóa cache apt đi cho nhẹ
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Tạo môi trường ảo (Virtual Environment) để chứa thư viện
+# Cách này giúp gom gọn toàn bộ thư viện vào 1 thư mục /opt/venv để dễ copy
+RUN python -m venv /opt/venv
+# Kích hoạt môi trường ảo
+ENV PATH="/opt/venv/bin:$PATH"
+
+# Copy file requirements.txt vào trước
+COPY requirements.txt .
+
+# Cài đặt thư viện Python
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+
+# --- GIAI ĐOẠN 2: RUNNER (Vận hành) ---
+# Dùng lại Python 3.10 Slim nhưng là bản sạch tinh
+FROM python:3.10-slim AS runner
+
+WORKDIR /app
+
+# 1. Copy toàn bộ môi trường ảo (chứa thư viện) từ giai đoạn Builder sang
+COPY --from=builder /opt/venv /opt/venv
+
+# 2. Kích hoạt môi trường ảo để code Python nhận diện được thư viện
+ENV PATH="/opt/venv/bin:$PATH"
+
+# 3. Copy toàn bộ mã nguồn dự án vào (API.py, modules, v.v.)
+COPY . .
+
+# 4. Tạo thư mục để chứa ảnh và database (nếu chưa có)
+RUN mkdir -p yui_images data
+
+# 5. Mở cổng 8000
+EXPOSE 8000
+
+# 6. Lệnh chạy Server (Dùng uvicorn)
+CMD ["uvicorn", "API:app", "--host", "0.0.0.0", "--port", "8000"]
